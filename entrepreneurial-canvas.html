@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrepreneurial Canvas | Vision to Value</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --chrome-dark: #2c2c2e;
+            --chrome-medium: #5a5a5e;
+            --chrome-light: #8e8e93;
+            --chrome-lighter: #c7c7cc;
+            --chrome-shine: #e5e5ea;
+            --white: #ffffff;
+            --off-white: #f9f9fb;
+            --accent-gold: #d4af37;
+            --shadow-soft: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.12);
+            --shadow-deep: rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--off-white);
+            color: var(--chrome-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            box-shadow: 0 2px 20px var(--shadow-soft);
+            border-bottom: 1px solid var(--chrome-lighter);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--chrome-dark);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--chrome-medium);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--chrome-dark);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--chrome-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, var(--chrome-shine) 0%, transparent 70%);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-headline {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--chrome-dark);
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--chrome-medium);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-intro {
+            font-size: 1.3rem;
+            color: var(--chrome-medium);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.9;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--chrome-light);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            border-left: 3px solid var(--accent-gold);
+            background: rgba(255, 255, 255, 0.5);
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--chrome-dark);
+            color: var(--white);
+            box-shadow: 0 4px 20px var(--shadow-medium);
+        }
+
+        .btn-primary:hover {
+            background: var(--chrome-medium);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--shadow-deep);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--chrome-dark);
+            border: 2px solid var(--chrome-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--chrome-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--chrome-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-slogan {
+            font-size: 1.5rem;
+            color: var(--chrome-medium);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Why Entrepreneurship Matters */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .impact-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 30px var(--shadow-soft);
+            transition: all 0.4s ease;
+            border-top: 3px solid var(--chrome-lighter);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 40px var(--shadow-medium);
+            border-top-color: var(--accent-gold);
+        }
+
+        .impact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .impact-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .impact-description {
+            font-size: 1.2rem;
+            color: var(--chrome-medium);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-example {
+            font-size: 1.1rem;
+            color: var(--chrome-light);
+            font-style: italic;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--chrome-lighter);
+        }
+
+        /* Competencies Section */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .competency-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 4px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid var(--chrome-lighter);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competency-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--chrome-medium), var(--accent-gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .competency-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .competency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px var(--shadow-medium);
+        }
+
+        .competency-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .competency-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .competency-description {
+            font-size: 1.1rem;
+            color: var(--chrome-medium);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .competency-application {
+            font-size: 1rem;
+            color: var(--chrome-light);
+            font-style: italic;
+            padding-top: 1rem;
+            border-top: 1px solid var(--chrome-lighter);
+        }
+
+        /* Career Pathways */
+        .pathways-container {
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .pathway {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .pathway:nth-child(even) {
+            direction: rtl;
+        }
+
+        .pathway:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .pathway-visual {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 30px var(--shadow-soft);
+            text-align: center;
+        }
+
+        .pathway-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .pathway-content {
+            padding: 2rem;
+        }
+
+        .pathway-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .pathway-description {
+            font-size: 1.3rem;
+            color: var(--chrome-medium);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .pathway-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--chrome-shine);
+            color: var(--chrome-dark);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* Dream Ventures */
+        .ventures-grid {
+            display: grid;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .venture-card {
+            background: var(--white);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 6px 40px var(--shadow-soft);
+            transition: all 0.4s ease;
+        }
+
+        .venture-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 60px var(--shadow-medium);
+        }
+
+        .venture-header {
+            background: linear-gradient(135deg, var(--chrome-dark) 0%, var(--chrome-medium) 100%);
+            padding: 3rem;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .venture-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .venture-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .venture-tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .venture-body {
+            padding: 3rem;
+        }
+
+        .venture-section {
+            margin-bottom: 2rem;
+        }
+
+        .venture-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .venture-section-content {
+            font-size: 1.2rem;
+            color: var(--chrome-medium);
+            line-height: 1.8;
+        }
+
+        .competencies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .competency-badge {
+            padding: 0.6rem 1.2rem;
+            background: var(--off-white);
+            color: var(--chrome-dark);
+            border-radius: 4px;
+            font-size: 1rem;
+            border: 1px solid var(--chrome-lighter);
+        }
+
+        .vision-statement {
+            background: var(--off-white);
+            padding: 3rem;
+            border-radius: 4px;
+            margin-top: 4rem;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .vision-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--chrome-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .vision-content {
+            font-size: 1.4rem;
+            color: var(--chrome-medium);
+            line-height: 1.9;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Closing Section */
+        .closing {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--chrome-dark) 0%, var(--chrome-medium) 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .closing-content {
+            max-width: 900px;
+        }
+
+        .closing-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .closing-reflection {
+            font-size: 1.5rem;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .closing-commitment {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .closing-credo {
+            font-size: 1.6rem;
+            font-style: italic;
+            padding: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--chrome-dark);
+            color: var(--chrome-lighter);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--chrome-medium), var(--accent-gold));
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-intro {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.75rem;
+            }
+
+            .pathway {
+                grid-template-columns: 1fr;
+            }
+
+            .pathway:nth-child(even) {
+                direction: ltr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .closing-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">ENTREPRENEURIAL CANVAS</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#why">Why It Matters</a></li>
+                <li><a href="#competencies">Competencies</a></li>
+                <li><a href="#pathways">Career Paths</a></li>
+                <li><a href="#ventures">My Vision</a></li>
+                <li><a href="#closing">Reflection</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Landing Page -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-headline">Entrepreneurship as Purpose</h1>
+            <p class="hero-subtitle">Creating Value, Driving Impact, Building Tomorrow</p>
+            <p class="hero-intro">
+                I am an aspiring entrepreneur committed to understanding how business innovation 
+                transforms communities, economies, and lives. This portfolio represents my journey 
+                toward building enterprises that solve real problems while creating lasting social value.
+            </p>
+            <blockquote class="hero-quote">
+                "The entrepreneur always searches for change, responds to it, and exploits it as an opportunity." 
+                — Peter Drucker
+            </blockquote>
+            <div class="cta-buttons">
+                <a href="#why" class="btn btn-primary">Explore My Journey</a>
+                <a href="#ventures" class="btn btn-secondary">View My Vision</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 1: Why Entrepreneurship Matters -->
+    <section id="why" class="section">
+        <div class="section-header">
+            <div class="section-number">01 — Foundation</div>
+            <h2 class="section-title">Why Entrepreneurship Matters</h2>
+            <p class="section-slogan">"Building businesses that serve, innovate, and empower"</p>
+        </div>
+
+        <div class="impact-grid">
+            <div class="impact-card">
+                <span class="impact-icon">💼</span>
+                <h3 class="impact-title">Job Creation & Economic Growth</h3>
+                <p class="impact-description">
+                    Entrepreneurs are the primary engines of employment, creating opportunities 
+                    where none existed before. Every successful venture multiplies its impact through 
+                    jobs, supplier relationships, and community economic development.
+                </p>
+                <p class="impact-example">
+                    Example: A local restaurant doesn't just employ cooks and servers—it creates 
+                    demand for farmers, suppliers, marketers, and supporting service providers, 
+                    generating a ripple effect throughout the local economy.
+                </p>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">🔬</span>
+                <h3 class="impact-title">Innovation & Problem Solving</h3>
+                <p class="impact-description">
+                    Entrepreneurship transforms challenges into opportunities. By identifying gaps 
+                    in the market and unmet needs in society, entrepreneurs develop creative solutions 
+                    that improve quality of life and drive progress forward.
+                </p>
+                <p class="impact-example">
+                    Example: An accounting firm that provides scholarships doesn't just offer 
+                    financial services—it removes barriers to education, cultivates future talent, 
+                    and strengthens the entire profession.
+                </p>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">🌍</span>
+                <h3 class="impact-title">Community Development & Social Impact</h3>
+                <p class="impact-description">
+                    Beyond profit, entrepreneurship builds community resilience. Socially-conscious 
+                    businesses address local needs, preserve cultural identity, and create shared 
+                    prosperity that uplifts entire neighborhoods.
+                </p>
+                <p class="impact-example">
+                    Example: A sustainable farm enterprise provides fresh, healthy food while 
+                    teaching agricultural practices, preserving land, and creating a model for 
+                    environmental stewardship that inspires others.
+                </p>
+            </div>
+
+            <div class="impact-card">
+                <span class="impact-icon">⚡</span>
+                <h3 class="impact-title">Driving Systemic Change</h3>
+                <p class="impact-description">
+                    Entrepreneurs challenge the status quo and demonstrate better ways of operating. 
+                    Through innovation and persistence, they shift industries, influence policy, 
+                    and prove that business can be a force for good.
+                </p>
+                <p class="impact-example">
+                    Example: By integrating ethical practices from day one, entrepreneurs show 
+                    that profitability and social responsibility are not opposing forces but 
+                    complementary values that strengthen both business and community.
+                </p>
+            </div>
+        </div>
+
+        <div class="vision-statement" style="margin-top: 4rem;">
+            <h3 class="vision-title">Entrepreneurship as Responsibility</h3>
+            <p class="vision-content">
+                To build a business is to accept responsibility—not just for profit and growth, 
+                but for the people whose lives we touch, the communities we serve, and the future 
+                we help shape. True entrepreneurship recognizes that sustainable success comes from 
+                creating value for all stakeholders, not extracting it for the few.
+            </p>
+        </div>
+    </section>
+
+    <!-- Page 2: Core Competencies -->
+    <section id="competencies" class="section">
+        <div class="section-header">
+            <div class="section-number">02 — Capabilities</div>
+            <h2 class="section-title">Core Entrepreneurial Competencies</h2>
+            <p class="section-slogan">"Skills that transform ideas into lasting impact"</p>
+        </div>
+
+        <div class="competencies-grid">
+            <div class="competency-card">
+                <span class="competency-icon">🎯</span>
+                <h3 class="competency-name">Critical Thinking</h3>
+                <p class="competency-description">
+                    The ability to analyze complex situations, identify root causes, and make 
+                    informed decisions based on evidence and sound reasoning rather than assumptions.
+                </p>
+                <p class="competency-application">
+                    Application: Evaluating market opportunities, assessing competitive landscapes, 
+                    and making strategic pivots based on data and customer feedback.
+                </p>
+            </div>
+
+            <div class="competency-card">
+                <span class="competency-icon">💰</span>
+                <h3 class="competency-name">Financial Literacy</h3>
+                <p class="competency-description">
+                    Understanding financial statements, managing cash flow, budgeting effectively, 
+                    and making investment decisions that ensure long-term sustainability.
+                </p>
+                <p class="competency-application">
+                    Application: Creating realistic financial projections, identifying funding needs, 
+                    controlling costs, and allocating resources to maximize value creation.
+                </p>
+            </div>
+
+            <div class="competency-card">
+                <span class="competency-icon">🛡️</span>
+                <h3 class="competency-name">Resilience & Adaptability</h3>
+                <p class="competency-description">
+                    The capacity to persist through setbacks, learn from failures, and adapt 
+                    strategies in response to changing circumstances without losing sight of core values.
+                </p>
+                <p class="competency-application">
+                    Application: Navigating market downturns, responding to competitive pressures, 
+                    and recovering from operational challenges with renewed focus and energy.
+                </p>
+            </div>
+
+            <div class="competency-card">
+                <span class="competency-icon">👥</span>
+                <h3 class="competency-name">Leadership & Collaboration</h3>
+                <p class="competency-description">
+                    Inspiring and guiding teams toward shared goals, building strong relationships, 
+                    and creating environments where diverse talents can contribute and thrive.
+                </p>
+                <p class="competency-application">
+                    Application: Building high-performing teams, fostering organizational culture, 
+                    negotiating partnerships, and motivating stakeholders around a common vision.
+                </p>
+            </div>
+
+            <div class="competency-card">
+                <span class="competency-icon">💡</span>
+                <h3 class="competency-name">Creative Innovation</h3>
+                <p class="competency-description">
+                    Generating novel solutions to problems, thinking beyond conventional approaches, 
+                    and combining ideas in unexpected ways to create unique value propositions.
+                </p>
+                <p class="competency-application">
+                    Application: Developing differentiated products, designing innovative service 
+                    models, and creating compelling brand experiences that resonate with customers.
+                </p>
+            </div>
+
+            <div class="competency-card">
+                <span class="competency-icon">⚖️</span>
+                <h3 class="competency-name">Ethical Decision-Making</h3>
+                <p class="competency-description">
+                    Consistently choosing actions aligned with moral principles, considering impacts 
+                    on all stakeholders, and building businesses that operate with integrity.
+                </p>
+                <p class="competency-application">
+                    Application: Establishing fair labor practices, ensuring transparent operations, 
+                    prioritizing customer welfare, and making choices that balance profit with social good.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Career Pathways -->
+    <section id="pathways" class="section">
+        <div class="section-header">
+            <div class="section-number">03 — Opportunities</div>
+            <h2 class="section-title">Career Pathways Through Entrepreneurship</h2>
+            <p class="section-slogan">"One skillset, infinite possibilities"</p>
+        </div>
+
+        <div class="pathways-container">
+            <div class="pathway">
+                <div class="pathway-visual">
+                    <span class="pathway-icon">🚀</span>
+                </div>
+                <div class="pathway-content">
+                    <h3 class="pathway-title">Business Founder</h3>
+                    <p class="pathway-description">
+                        Building enterprises from the ground up, turning vision into reality. Founders 
+                        create new markets, develop innovative products, and establish organizational 
+                        cultures that reflect their values and serve their communities.
+                    </p>
+                    <div class="pathway-skills">
+                        <span class="skill-tag">Vision Development</span>
+                        <span class="skill-tag">Risk Management</span>
+                        <span class="skill-tag">Resource Allocation</span>
+                        <span class="skill-tag">Team Building</span>
+                        <span class="skill-tag">Fundraising</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pathway">
+                <div class="pathway-visual">
+                    <span class="pathway-icon">🏢</span>
+                </div>
+                <div class="pathway-content">
+                    <h3 class="pathway-title">Intrapreneur</h3>
+                    <p class="pathway-description">
+                        Driving innovation within established organizations. Intrapreneurs leverage 
+                        existing resources and infrastructure to launch new initiatives, transform 
+                        processes, and create value while minimizing personal financial risk.
+                    </p>
+                    <div class="pathway-skills">
+                        <span class="skill-tag">Change Management</span>
+                        <span class="skill-tag">Internal Advocacy</span>
+                        <span class="skill-tag">Cross-Functional Leadership</span>
+                        <span class="skill-tag">Innovation Strategy</span>
+                        <span class="skill-tag">Corporate Navigation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pathway">
+                <div class="pathway-visual">
+                    <span class="pathway-icon">🤝</span>
+                </div>
+                <div class="pathway-content">
+                    <h3 class="pathway-title">Strategic Consultant</h3>
+                    <p class="pathway-description">
+                        Guiding multiple organizations through growth, transformation, and innovation. 
+                        Consultants apply entrepreneurial thinking to diverse challenges, helping 
+                        clients identify opportunities and implement solutions across industries.
+                    </p>
+                    <div class="pathway-skills">
+                        <span class="skill-tag">Business Analysis</span>
+                        <span class="skill-tag">Problem Diagnosis</span>
+                        <span class="skill-tag">Strategic Planning</span>
+                        <span class="skill-tag">Stakeholder Management</span>
+                        <span class="skill-tag">Implementation Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pathway">
+                <div class="pathway-visual">
+                    <span class="pathway-icon">🌱</span>
+                </div>
+                <div class="pathway-content">
+                    <h3 class="pathway-title">Social Entrepreneur</h3>
+                    <p class="pathway-description">
+                        Creating sustainable solutions to social, environmental, and community 
+                        challenges. Social entrepreneurs blend business acumen with mission-driven 
+                        purpose, proving that profitability and positive impact can coexist.
+                    </p>
+                    <div class="pathway-skills">
+                        <span class="skill-tag">Impact Measurement</span>
+                        <span class="skill-tag">Community Engagement</span>
+                        <span class="skill-tag">Sustainable Business Models</span>
+                        <span class="skill-tag">Partnership Development</span>
+                        <span class="skill-tag">Mission Alignment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vision-statement" style="margin-top: 4rem;">
+            <h3 class="vision-title">Adaptability as Core Strength</h3>
+            <p class="vision-content">
+                Entrepreneurial competencies are transferable across contexts and industries. Whether 
+                founding a startup, driving innovation in corporations, advising clients, or addressing 
+                social needs, the core skills of identifying opportunities, mobilizing resources, and 
+                creating value remain constant. This adaptability ensures entrepreneurs can pivot, 
+                evolve, and contribute meaningfully throughout their careers.
+            </p>
+        </div>
+    </section>
+
+    <!-- Page 4: Dream Ventures -->
+    <section id="ventures" class="section">
+        <div class="section-header">
+            <div class="section-number">04 — Vision</div>
+            <h2 class="section-title">My Dream Ventures</h2>
+            <p class="section-slogan">"Theory meets practice: building businesses with purpose"</p>
+        </div>
+
+        <div class="ventures-grid">
+            <!-- Venture 1: Accounting Firm -->
+            <div class="venture-card">
+                <div class="venture-header">
+                    <span class="venture-icon">📊</span>
+                    <h3 class="venture-title">Impact Accounting Partners</h3>
+                    <p class="venture-tagline">Financial excellence with educational empowerment</p>
+                </div>
+                <div class="venture-body">
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Purpose & Mission</h4>
+                        <p class="venture-section-content">
+                            To provide exceptional accounting and financial advisory services while 
+                            actively investing in the next generation of accounting professionals. 
+                            By dedicating a portion of profits to scholarships, we remove financial 
+                            barriers and cultivate talent that will strengthen the entire profession.
+                        </p>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Required Competencies</h4>
+                        <div class="competencies-list">
+                            <span class="competency-badge">Financial Literacy</span>
+                            <span class="competency-badge">Ethical Decision-Making</span>
+                            <span class="competency-badge">Critical Thinking</span>
+                            <span class="competency-badge">Leadership</span>
+                            <span class="competency-badge">Community Engagement</span>
+                        </div>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Community Contribution</h4>
+                        <p class="venture-section-content">
+                            Creates employment for accountants and support staff. Provides accessible, 
+                            trustworthy financial guidance to small businesses and individuals. Most 
+                            importantly, transforms lives through educational opportunity, creating 
+                            a virtuous cycle where supported students become future professionals who 
+                            give back to their communities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venture 2: Restaurant -->
+            <div class="venture-card">
+                <div class="venture-header">
+                    <span class="venture-icon">🍽️</span>
+                    <h3 class="venture-title">Heritage Table</h3>
+                    <p class="venture-tagline">Celebrating culture through conscious cuisine</p>
+                </div>
+                <div class="venture-body">
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Purpose & Mission</h4>
+                        <p class="venture-section-content">
+                            To create a dining experience that honors culinary traditions while embracing 
+                            sustainability and community connection. Heritage Table sources locally, 
+                            supports regional farmers, and provides a gathering place where food tells 
+                            stories and builds relationships.
+                        </p>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Required Competencies</h4>
+                        <div class="competencies-list">
+                            <span class="competency-badge">Creative Innovation</span>
+                            <span class="competency-badge">Financial Management</span>
+                            <span class="competency-badge">Leadership & Collaboration</span>
+                            <span class="competency-badge">Customer Service Excellence</span>
+                            <span class="competency-badge">Supply Chain Management</span>
+                        </div>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Community Contribution</h4>
+                        <p class="venture-section-content">
+                            Generates diverse employment from kitchen staff to front-of-house teams. 
+                            Creates demand for local agricultural producers, strengthening regional food 
+                            systems. Serves as a cultural hub that brings people together, preserves 
+                            culinary heritage, and demonstrates how business can honor tradition while 
+                            operating sustainably.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venture 3: Farm -->
+            <div class="venture-card">
+                <div class="venture-header">
+                    <span class="venture-icon">🌾</span>
+                    <h3 class="venture-title">Renewal Farms</h3>
+                    <p class="venture-tagline">Regenerative agriculture for resilient communities</p>
+                </div>
+                <div class="venture-body">
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Purpose & Mission</h4>
+                        <p class="venture-section-content">
+                            To demonstrate that agriculture can be both productive and regenerative, 
+                            healing land while feeding communities. Renewal Farms practices sustainable 
+                            methods, educates on environmental stewardship, and creates a model for 
+                            farming that works with nature rather than against it.
+                        </p>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Required Competencies</h4>
+                        <div class="competencies-list">
+                            <span class="competency-badge">Systems Thinking</span>
+                            <span class="competency-badge">Resilience & Adaptability</span>
+                            <span class="competency-badge">Environmental Science</span>
+                            <span class="competency-badge">Financial Planning</span>
+                            <span class="competency-badge">Educational Leadership</span>
+                        </div>
+                    </div>
+                    <div class="venture-section">
+                        <h4 class="venture-section-title">Community Contribution</h4>
+                        <p class="venture-section-content">
+                            Provides fresh, healthy food directly to local markets and restaurants. 
+                            Creates meaningful employment and opportunities to learn sustainable practices. 
+                            Improves environmental outcomes through soil regeneration and biodiversity. 
+                            Serves as an educational resource, inspiring others to adopt responsible 
+                            agricultural methods and reconnect with land stewardship.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vision-statement" style="margin-top: 5rem;">
+            <h3 class="vision-title">An Integrated Entrepreneurial Ecosystem</h3>
+            <p class="vision-content">
+                These three ventures represent more than separate business ideas—they form an 
+                interconnected vision where each strengthens the others. The accounting firm provides 
+                financial stability and scholarship opportunities. The restaurant creates demand for 
+                the farm's produce while serving as a community gathering place. The farm supplies 
+                fresh ingredients while demonstrating environmental responsibility. Together, they 
+                model how entrepreneurship can create economic, social, and environmental value 
+                simultaneously, proving that purpose and profit are not opposing forces but 
+                complementary drivers of sustainable success.
+            </p>
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section id="closing" class="closing">
+        <div class="closing-content">
+            <h2 class="closing-title">From Vision to Value</h2>
+            <p class="closing-reflection">
+                Entrepreneurship is not a destination but a continuous journey of learning, 
+                adapting, and creating. It demands courage to begin, persistence to continue, 
+                and humility to recognize that success is measured not just in financial returns 
+                but in lives improved and communities strengthened.
+            </p>
+            <p class="closing-commitment">
+                I commit to building businesses that operate with integrity, serve with purpose, 
+                and contribute meaningfully to the world around them. This means prioritizing 
+                long-term sustainability over short-term gains, valuing people as much as profits, 
+                and recognizing that true wealth is created when everyone prospers together.
+            </p>
+            <div class="closing-credo">
+                "Success is not measured by what we accumulate, but by what we contribute. 
+                The greatest entrepreneurial legacy is not built on balance sheets alone, 
+                but on the positive change we create in the lives of others."
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">Entrepreneurial Canvas 2025 — From Vision to Value</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Section Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation state
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.style.fontWeight = '400';
+                    });
+                    if (navLink) {
+                        navLink.style.fontWeight = '700';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
